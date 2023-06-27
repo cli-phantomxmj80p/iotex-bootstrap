@@ -15,18 +15,14 @@
 - [Upgrade Your Node（One Line Upgrader）](#upgrade)
 - [Q&A](#qa)
 
-
 ## <a name="status"/>Release Status
 
 Here are the software versions we use:
 
-- IoTeX Mainnet: v1.10.1
-- IoTeX Testnet: v1.10.1
+- IoTeX MainNet: v1.10.1
 
-<!--
-- MainNet: v1.9.2
-- TestNet: v1.9.2
--->
+## <a name="testnet"/>Join TestNet
+To start and run a testnet node, please click [**Join Testnet**](https://github.com/iotexproject/iotex-bootstrap/blob/master/README_testnet.md)
 
 ## <a name="mainnet"/>Join MainNet
 This is the recommended way to start an IoTeX node
@@ -170,21 +166,7 @@ nohup $IOTEX_HOME/iotex-server \
 
 6. Make sure TCP ports 4689, 8080 (also 14014 if used) are open on your firewall and load balancer (if any).
 
-## <a name="testnet"/>Join TestNet
-
-There's almost no difference to join TestNet, but in step 2, you need to use the config and genesis files for TestNet:
-
-```
-curl https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/v1.10.1/config_testnet.yaml > $IOTEX_HOME/etc/config.yaml
-curl https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/v1.10.1/genesis_testnet.yaml > $IOTEX_HOME/etc/genesis.yaml
-```
-
-In step 4, you need to use the snapshot for TestNet: https://t.iotex.me/testnet-data-latest and https://t.iotex.me/testnet-data-with-idx-latest. If you need legacy delegate election data(poll.db) for TestNet, you can download it here: https://storage.googleapis.com/blockchain-golden/poll.testnet.tar.gz
-
-In step 5, you need to replace the docker image in the `docker run` command line to `iotex/iotex-core:v1.10.1`
-
 ## <a name="ioctl"/>Interact with Blockchain
-
 
 ### ioctl
 
@@ -200,12 +182,10 @@ You can point `ioctl` to your node (if you enable the [gateway](#gateway) plugin
 ioctl config set endpoint localhost:14014 --insecure
 ```
 
-Or you can point it to our nodes:
+Or you can point it to our API nodes:
 
 - MainNet secure: `api.iotex.one:443`
 - MainNet insecure: `api.iotex.one:80`
-- TestNet secure: `api.testnet.iotex.one:443`
-- TestNet insecure: `api.testnet.iotex.one:80`
 
 If you want to set an insecure endpoint, you need to add `--insecure` option.
 
@@ -239,7 +219,6 @@ Click [IoTeX Tube docs](https://github.com/iotexproject/iotex-bootstrap/blob/mas
 Our node supports most of methods of [Ethereum's JSON-RPC protocol](https://eth.wiki/json-rpc/API). The local endpoint of babal service is `localhost:15014` on the gateway node.
 
 Additional method support could be requested [here](https://github.com/iotexproject/iotex-core/issues).
-
 
 ## <a name="log"/>Enable Logrotate
 `logrotate` is pre-installed when building the image. But `crond` (daemon to execute scheduled commands) doesn't automatically start when the docker contaiter starts in alpine linux. 
@@ -295,12 +274,6 @@ sudo bash # If your docker requires root privilege
 bash <(curl -s https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/master/scripts/setup_fullnode.sh) plugin=gateway
 ```
 
-To upgarde testnet node, just add `testnet` in the end of the command.
-```bash
-sudo bash # If your docker requires root privilege
-bash <(curl -s https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/master/scripts/setup_fullnode.sh) testnet
-```
-
 Currently, auto upgrade is turned on by default. To disable this feature, enter `N` when asked following question:
 ```bash
 Do you want to auto update the node [Y/N] (Default: Y)? N
@@ -313,7 +286,6 @@ bash <(curl -s https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/ma
 ```
 ## <a name="gateway"/> Gateway Plugin
 Node with gateway plugin enabled will perform extra indexing to serve API requests of more detail chain information, such as number of actions in a block or query actions by hash.
-
 
 ## <a name="qa"/>Q&A
 Please refer [here](https://github.com/iotexproject/iotex-bootstrap/wiki/Q&A) for Q&A.

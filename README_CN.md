@@ -14,13 +14,14 @@
 - [网关插件](#gateway)
 - [常见问题](#qa)
 
-
 ## <a name="status"/>发布状态
 
 以下是当前我们使用的软件版本：
 
-- 主网：v1.10.0
-- 测试网：v1.10.0
+- 主网：v1.10.1
+
+## <a name="testnet"/>加入测试网
+如果你要启动节点加入测试网，请点击[**加入测试网**](https://github.com/iotexproject/iotex-bootstrap/blob/master/README_CN_testnet.md)
 
 ## <a name="mainnet"/>加入主网
 
@@ -154,18 +155,6 @@ nohup $IOTEX_HOME/iotex-server \
 
 6. 确保您的防火墙和负载均衡器（如果有）上的TCP端口4689, 8080（14014如果节点启用了网关）已打开。
 
-## <a name="testnet"/>加入测试网络
-
-加入测试网络基本没有什么不同，只是在第二步，您需要使用以下的源文件：
-```
-curl https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/v1.10.1/config_testnet.yaml > $IOTEX_HOME/etc/config.yaml
-curl https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/v1.10.1/genesis_testnet.yaml > $IOTEX_HOME/etc/genesis.yaml
-```
-
-在步骤四中，您需要使用针对于测试网络的数据快照:  https://t.iotex.me/testnet-data-latest 和 https://t.iotex.me/testnet-data-with-idx-latest （如果节点启用了网关）. 如果您需要使用测试网中旧的节点代表数据（poll.db），可以在此处下载:  https://storage.googleapis.com/blockchain-golden/poll.testnet.tar.gz
-
-在步骤五中，您需要将 `docker run`命令行中的 docker image替换成 `iotex/iotex-core:v1.10.1`
-
 ## <a name="ioctl"/>与区块链交互
 
 你可以安装 `ioctl` (用于与IoTeX区块链交互的命令行工具)
@@ -179,12 +168,10 @@ curl https://raw.githubusercontent.com/iotexproject/iotex-core/master/install-cl
 ioctl config set endpoint localhost:14014 --insecure
 ```
 
-或者您可以将它指向我们的节点:
+或者您可以将它指向我们的API节点:
 
 - 主网安全端口: `api.iotex.one:443`
 - 主网非安全端口: `api.iotex.one:80`
-- 测试网安全端口: `api.testnet.iotex.one:443`
-- 测试网非安全端口: `api.testnet.iotex.one:80`
 
 如果你准备使用非安全端口，你需要添加`--insecure`参数。
 
@@ -261,12 +248,6 @@ bash <(curl -s https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/ma
 ```bash
 sudo bash # If your docker requires root privilege
 bash <(curl -s https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/master/scripts/setup_fullnode.sh) plugin=gateway
-```
-
-如果需要升级测试网节点，只需在命令末尾添加 `testnet`。
-```bash
-sudo bash # If your docker requires root privilege
-bash <(curl -s https://raw.githubusercontent.com/iotexproject/iotex-bootstrap/master/scripts/setup_fullnode.sh) testnet
 ```
 
 目前，节点自动升级默认开启。如果需要禁用此功能，请在系统询问以下问题时输入“N”：
